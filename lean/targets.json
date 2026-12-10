@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-100119-A8AA-dequatre-oeis-a343502-divisor-count-primes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $\\tau(n)$ be the number of its positive divisors. Dequatre conjectured that for every positive integer $k$ with $k\\ne 2$ and $k\\ne 3$, if $\\tau(\\tau(k))$ and $\\tau(k+1)$ are both prime, then $k$ is composite ($k>1$ and $k$ is not prime).",
+          "title": "Dequatre’s OEIS A343502 conjecture on composite members",
+          "value": "The conjecture determines which terms of a sequence defined by two divisor-count tests are prime."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，记 $\\tau(n)$ 为它的正约数个数。Dequatre 猜想，对每个满足 $k\\ne 2$ 且 $k\\ne 3$ 的正整数 $k$，若 $\\tau(\\tau(k))$ 和 $\\tau(k+1)$ 都是素数，则 $k$ 是合数（即 $k>1$ 且 $k$ 不是素数）。",
+          "title": "Dequatre 关于 OEIS A343502 合数项的猜想",
+          "value": "这一猜想确定由两个约数计数素性条件定义的数列中，哪些项是素数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Claude H. R. Dequatre"
+        ],
+        "locator": "A343502, COMMENTS, second paragraph, “Conjecture: all members except 2 and 3 are composite.” The entry title defines membership, and the first COMMENTS paragraph specifies positive integers.",
+        "path": "README.md",
+        "prior_credit": "Dequatre’s OEIS entry states the conjecture and reports a finite numerical check. TrureTuring proved the universal claim in the cited fixed Lean declaration.",
+        "revision": "3a6b4eade0436c038df2345b162f44bf5dc9f14c",
+        "sha256": "bf47d93d59b10a0a105bcfb0a54f3bda39e96703d023e4e38b5ad78a744e146a"
+      },
+      "state": "preparing",
+      "target_digest": "8a09e4fa2ad9bb7277bf034d317cf1630c00cb4321812dd96c17793b27bf8b1f"
+    }
+  }
 }
