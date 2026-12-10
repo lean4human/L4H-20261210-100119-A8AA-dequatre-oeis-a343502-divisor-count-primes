@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Dequatre conjectured that for every positive integer $k$",
+      "id": "positive-domain",
+      "lean_fragment": "∀ k : ℕ,\n    (1 ≤ k ∧ (k.divisors.card.divisors.card).Prime ∧ ((k + 1).divisors.card).Prime)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $\\tau(n)$ be the number of its positive divisors.",
+      "id": "divisor-count",
+      "lean_fragment": "(k.divisors.card.divisors.card).Prime ∧ ((k + 1).divisors.card).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if $\\tau(\\tau(k))$ and $\\tau(k+1)$ are both prime",
+      "id": "membership-tests",
+      "lean_fragment": "(k.divisors.card.divisors.card).Prime ∧ ((k + 1).divisors.card).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integer $k$ is positive and differs from $2$ and $3$.",
+      "id": "exceptions",
+      "lean_fragment": "k ≠ 2 → k ≠ 3 → 1 < k ∧ ¬ k.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "then $k$ is composite ($k>1$ and $k$ is not prime).",
+      "id": "composite-conclusion",
+      "lean_fragment": "k ≠ 2 → k ≠ 3 → 1 < k ∧ ¬ k.Prime",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a6b4eade0436c038df2345b162f44bf5dc9f14c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the conjectured composite status of every other member over all natural numbers satisfying the positive-domain guard and both prime tests.",
+      "credit": "Claude H. R. Dequatre is credited for OEIS A343502, whose AUTHOR field is dated April 17, 2021. TrureTuring supplies the complete Lean proof at the separately cited fixed commit.",
+      "motivation": "OEIS A343502 selects positive integers by two prime divisor-count tests. Its COMMENTS report that 2 and 3 were the only prime terms among the first 10^8 positive integers tested.",
+      "statement": "For each positive integer $n$, let $\\tau(n)$ be the number of its positive divisors. Dequatre conjectured that for every positive integer $k$ with $k\\ne 2$ and $k\\ne 3$, if $\\tau(\\tau(k))$ and $\\tau(k+1)$ are both prime, then $k$ is composite ($k>1$ and $k$ is not prime).",
+      "title": "Dequatre’s OEIS A343502 conjecture on composite members"
+    },
+    "zh": {
+      "contribution": "冻结命题在自然数上逐项表达正性、两个素性条件和两个例外，并断言所有满足这些条件的数列项都是合数。",
+      "credit": "原猜想载于 Claude H. R. Dequatre 署名的 OEIS A343502，AUTHOR 栏署期 2021 年 4 月 17 日。TrureTuring 提供所引固定提交中的完整 Lean 证明。",
+      "motivation": "OEIS A343502 根据两个约数计数的素性条件筛选正整数。条目报告，在所考察的前一亿个正整数中，数列的素数项只有 2 和 3。",
+      "statement": "对每个正整数 $n$，记 $\\tau(n)$ 为它的正约数个数。Dequatre 猜想，对每个满足 $k\\ne 2$ 且 $k\\ne 3$ 的正整数 $k$，若 $\\tau(\\tau(k))$ 和 $\\tau(k+1)$ 都是素数，则 $k$ 是合数（即 $k>1$ 且 $k$ 不是素数）。",
+      "title": "Dequatre 关于 OEIS A343502 合数项的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-100119-A8AA-dequatre-oeis-a343502-divisor-count-primes",
+  "review_scope": {
+    "boundary_cases": "Zero fails the guard, one fails primality of its iterated count, and the members 2 and 3 are expressly excluded. Compositeness requires a value greater than one.",
+    "correspondence": {
+      "conclusion": "Such a k is composite, expressed by the strict lower bound 1 < k and the negation of Nat.Prime k.",
+      "correspondence": "The conjunction gives membership pointwise. The two curried exclusions then lead to the two conjuncts defining compositeness in the original direction.",
+      "definitions": "For a positive input tau is the number of its positive divisors. Membership is positivity and primality of the nested divisor count and of the successor divisor count.",
+      "hypotheses": "The natural variable k satisfies 1 ≤ k, both divisor-count primality tests and the inequalities k ≠ 2 and k ≠ 3.",
+      "reviewer": "site-review-BAV37hEyZ2KS9Q3Wo8Tye-ytuBqnkZ6aEzzfS4aBx6M",
+      "scope": "The proposition covers the full universal conjecture in COMMENTS paragraph 2. The question about finiteness of odd terms in paragraph 3 is a separate source item.",
+      "source_statement": "The A343502 entry title and COMMENTS paragraphs 1–2 specify the conjecture that all its members except 2 and 3 are composite."
+    },
+    "dependencies": "The target imports Mathlib for Nat, natural-number order, finite divisors and Nat.Prime. The fixed TrureTuring declaration is used in the separately prepared solution.",
+    "domains": "The universal binder is over Nat and the lower-bound hypothesis selects positive k. The nested count and the successor are also positive on this domain.",
+    "nonvacuity": "The OEIS example 16 has tau(16) = 5, tau(5) = 2 and tau(17) = 2. It therefore satisfies the membership tests and both exclusions.",
+    "preparer": "site-publication-3a6b4eade0436c038df2345b162f44bf5dc9f14c",
+    "reviewer": "site-review-BAV37hEyZ2KS9Q3Wo8Tye-ytuBqnkZ6aEzzfS4aBx6M",
+    "source_sha256": "bf47d93d59b10a0a105bcfb0a54f3bda39e96703d023e4e38b5ad78a744e146a",
+    "target_digest": "8a09e4fa2ad9bb7277bf034d317cf1630c00cb4321812dd96c17793b27bf8b1f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Claude H. R. Dequatre"
+    ],
+    "locator": "A343502, COMMENTS, second paragraph, “Conjecture: all members except 2 and 3 are composite.” The entry title defines membership, and the first COMMENTS paragraph specifies positive integers.",
+    "path": "README.md",
+    "prior_credit": "Dequatre’s OEIS entry states the conjecture and reports a finite numerical check. TrureTuring proved the universal claim in the cited fixed Lean declaration.",
+    "revision": "3a6b4eade0436c038df2345b162f44bf5dc9f14c",
+    "sha256": "bf47d93d59b10a0a105bcfb0a54f3bda39e96703d023e4e38b5ad78a744e146a"
+  },
+  "source_digest": "bf47d93d59b10a0a105bcfb0a54f3bda39e96703d023e4e38b5ad78a744e146a",
+  "sources": {
+    "README.md": {
+      "sha256": "bf47d93d59b10a0a105bcfb0a54f3bda39e96703d023e4e38b5ad78a744e146a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ,\n    (1 ≤ k ∧ (k.divisors.card.divisors.card).Prime ∧ ((k + 1).divisors.card).Prime) →\n    k ≠ 2 → k ≠ 3 → 1 < k ∧ ¬ k.Prime\n",
+    "state": "preparing",
+    "target_digest": "8a09e4fa2ad9bb7277bf034d317cf1630c00cb4321812dd96c17793b27bf8b1f"
+  },
+  "target_id": "proposition"
+}

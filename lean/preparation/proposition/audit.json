@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard excludes zero. It admits one as a candidate, whose iterated divisor count equals one and fails primality.",
+      "clause": "positive-domain",
+      "conclusion": "For each k in this domain that passes the tests and exclusions, the implication requires compositeness.",
+      "definitions": "The conjunct 1 ≤ k is the positivity condition for Nat, the type used to represent the source integers.",
+      "dependencies": "Mathlib supplies the natural-number type, its order, natural-number primality and finite divisor cardinalities.",
+      "hypotheses": "Positivity is required together with primality of both counts before the exclusions and conclusion apply.",
+      "nonvacuity": "The source lists 16 as a term. It is positive, distinct from both exceptions, and satisfies both tests.",
+      "quantifiers": "Every positive integer k is covered by the universal natural-number binder and its explicit lower bound.",
+      "scope_and_credit": "The positive domain is evidenced by Dequatre’s entry title and COMMENTS paragraph 1, which treats positive inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the positive divisor set is {1}, so both applications in the iterated test yield one.",
+      "clause": "divisor-count",
+      "conclusion": "These cardinalities determine eligibility under the two prime tests, after which the goal concerns k itself.",
+      "definitions": "For positive n, Nat.divisors contains its positive divisors, so the cardinality is the source function tau(n).",
+      "dependencies": "Mathlib provides Nat.divisors and Finset.card. The frozen target expresses all three counts directly with those operations.",
+      "hypotheses": "The guard gives k positive. Then k itself is a divisor of k, its count is positive, and k + 1 is positive.",
+      "nonvacuity": "The OEIS example for 16 evaluates tau(16) to 5 and tau(5) to 2, illustrating the nested cardinalities.",
+      "quantifiers": "The source defines tau pointwise for positive n. Lean instantiates the count at k, its count, and its successor.",
+      "scope_and_credit": "The OEIS entry title specifies the divisor-count meaning and its EXAMPLE section illustrates the convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the source example k = 23, the nested count is the prime 2 and the successor count is 8, so membership fails.",
+      "clause": "membership-tests",
+      "conclusion": "The tests and domain guard specify sequence membership, which together with the exceptions implies compositeness of k.",
+      "definitions": "The first expression applies tau twice to k. The second applies tau to the successor k + 1.",
+      "dependencies": "The Lean formula uses Mathlib natural-number addition, divisor cardinalities and Nat.Prime on each count.",
+      "hypotheses": "Both cardinalities must have Nat.Prime. The successor is formed before its divisors are counted.",
+      "nonvacuity": "For the source example k = 16, both resulting counts are 2, so the conjunction is satisfied.",
+      "quantifiers": "The two tests are checked conjunctively for each fixed k under the outer universal quantifier.",
+      "scope_and_credit": "The entry title defines both tests, and the OEIS EXAMPLE section checks their joint application for sample inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entry lists 2 and 3 as prime members. Their respective inequality premises fail at those inputs.",
+      "clause": "exceptions",
+      "conclusion": "The conclusion is required for every member distinct from 2 and 3, leaving the two source exceptions outside its scope.",
+      "definitions": "The two natural-number inequalities compare the candidate sequence term with the numerals 2 and 3.",
+      "dependencies": "Equality and numeral notation express the two exceptions directly at type Nat without a sequence-index conversion.",
+      "hypotheses": "The curried premises k ≠ 2 and k ≠ 3 must both hold before Lean requires the composite conclusion.",
+      "nonvacuity": "The member 16 meets both inequality premises, so the substantive implication still applies.",
+      "quantifiers": "Each inequality applies to the same k selected by the universal binder and membership hypotheses.",
+      "scope_and_credit": "COMMENTS paragraph 2 names both exceptions. Paragraph 1 identifies them as the first two terms and says they are prime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict bound rules out both zero and one as composite values. The exclusions account for the two admitted prime terms.",
+      "clause": "composite-conclusion",
+      "conclusion": "The implication points from an eligible sequence member to 1 < k and ¬ k.Prime, matching the conjecture’s direction.",
+      "definitions": "A composite natural number is greater than one and nonprime, exactly the two conjuncts of the Lean consequent.",
+      "dependencies": "Mathlib expresses the consequent through Nat strict order and Nat.Prime. The upstream result proves the same proposition.",
+      "hypotheses": "The source uses sequence membership and the two exclusions jointly as the antecedent of the composite conclusion.",
+      "nonvacuity": "At the source example k = 16, the hypotheses hold and 16 is a composite value within the claimed range.",
+      "quantifiers": "The conclusion applies to every k satisfying the domain, both membership tests and both exclusions.",
+      "scope_and_credit": "Dequatre authored the entry containing this conjecture. TrureTuring supplies the fixed Lean proof of this universal claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b9e962a8173cf6ccb1bb28cf444803dd294d9362970036223f64185f07eee037",
+  "repository": "lean4human/L4H-20261210-100119-A8AA-dequatre-oeis-a343502-divisor-count-primes",
+  "reviewer_operation": "site-review-BAV37hEyZ2KS9Q3Wo8Tye-ytuBqnkZ6aEzzfS4aBx6M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived A343502 title defines both prime divisor-count tests, COMMENTS paragraph 1 specifies positive inputs and lists the prime exceptions, and paragraph 2 conjectures compositeness for every other member. The frozen README and Target.lean cover the domain, the divisor-count convention, both membership tests, both exceptions and the exact implication. COMMENTS paragraph 3 separately asks whether there are finitely many odd terms.",
+  "source_digest": "bf47d93d59b10a0a105bcfb0a54f3bda39e96703d023e4e38b5ad78a744e146a",
+  "target_id": "proposition"
+}
