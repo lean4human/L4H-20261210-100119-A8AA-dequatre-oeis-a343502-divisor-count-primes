@@ -24,6 +24,30 @@
           "value": "这一猜想确定由两个约数计数素性条件定义的数列中，哪些项是素数。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero fails the guard, one fails primality of its iterated count, and the members 2 and 3 are expressly excluded. Compositeness requires a value greater than one.",
+        "correspondence": {
+          "conclusion": "Such a k is composite, expressed by the strict lower bound 1 < k and the negation of Nat.Prime k.",
+          "correspondence": "The conjunction gives membership pointwise. The two curried exclusions then lead to the two conjuncts defining compositeness in the original direction.",
+          "definitions": "For a positive input tau is the number of its positive divisors. Membership is positivity and primality of the nested divisor count and of the successor divisor count.",
+          "hypotheses": "The natural variable k satisfies 1 ≤ k, both divisor-count primality tests and the inequalities k ≠ 2 and k ≠ 3.",
+          "reviewer": "site-review-BAV37hEyZ2KS9Q3Wo8Tye-ytuBqnkZ6aEzzfS4aBx6M",
+          "scope": "The proposition covers the full universal conjecture in COMMENTS paragraph 2. The question about finiteness of odd terms in paragraph 3 is a separate source item.",
+          "source_statement": "The A343502 entry title and COMMENTS paragraphs 1–2 specify the conjecture that all its members except 2 and 3 are composite."
+        },
+        "dependencies": "The target imports Mathlib for Nat, natural-number order, finite divisors and Nat.Prime. The fixed TrureTuring declaration is used in the separately prepared solution.",
+        "domains": "The universal binder is over Nat and the lower-bound hypothesis selects positive k. The nested count and the successor are also positive on this domain.",
+        "evidence": {
+          "audit_sha256": "7959fb289a0d7fea65a7f06fe59d2295b18e9527d0730b2d52e2f405607c01c7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b9e962a8173cf6ccb1bb28cf444803dd294d9362970036223f64185f07eee037"
+        },
+        "nonvacuity": "The OEIS example 16 has tau(16) = 5, tau(5) = 2 and tau(17) = 2. It therefore satisfies the membership tests and both exclusions.",
+        "preparer": "site-publication-3a6b4eade0436c038df2345b162f44bf5dc9f14c",
+        "reviewer": "site-review-BAV37hEyZ2KS9Q3Wo8Tye-ytuBqnkZ6aEzzfS4aBx6M",
+        "source_sha256": "bf47d93d59b10a0a105bcfb0a54f3bda39e96703d023e4e38b5ad78a744e146a",
+        "target_digest": "8a09e4fa2ad9bb7277bf034d317cf1630c00cb4321812dd96c17793b27bf8b1f"
+      },
       "source": {
         "authors": [
           "Claude H. R. Dequatre"
@@ -34,7 +58,7 @@
         "revision": "3a6b4eade0436c038df2345b162f44bf5dc9f14c",
         "sha256": "bf47d93d59b10a0a105bcfb0a54f3bda39e96703d023e4e38b5ad78a744e146a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a09e4fa2ad9bb7277bf034d317cf1630c00cb4321812dd96c17793b27bf8b1f"
     }
   }
